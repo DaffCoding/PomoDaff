@@ -14,7 +14,7 @@
 	</head>
 	<body>
     <header>
-      <h1>"PomoDaff"</h1>
+      <h1>PomoDaff</h1>
       <nav>
         <ul>
           <li>About</li>
@@ -28,18 +28,19 @@
     <main>
       <section class='hero'> <!-- change hero to PomoDaff in the future -->
         <section class='gauge'>
-          <span class='minute-tens'>0</span>
-          <span class='minute-ones'>0</span>
+          <span class='minute-Digit'>00</span>
           <span>:</span>
-          <span class='second-tens'>0</span>
-          <span class='second-ones'>0</span>
+          <span class='second-Digit'>00</span>
         </section>
         <div class='buttonWrapper'>
-          <button id="timer1" type="button" name="button">30 Seconds</button>
+          <button class="timer1" type="button" name="button">2 Min</button>
+          <button class="timer2" type="button" name="button">5 Min</button>
+          <button class="timer3" type="button" name="button">10 Min</button>
         </div>
       </section>
       <section>
         <section class='recentActivity'>
+          <span>*Currently Under Construction*</span>
         </section>
         <section class='weeklyGoal'></section>
       </section>
@@ -51,8 +52,12 @@
       </section>
       <section class='sessions'>
         <h2>Sessions</h2>
+        <span class='sessionsCompleted'>0</span>
       </section>
-      <section class='tasks'></section>
+      <section class='tasks'>
+        <h2>Task's</h2>
+        <span class='taskLength'>0</span>
+      </section>
     </section>
     
 		<script type="text/javascript" src="js/main.js"></script>

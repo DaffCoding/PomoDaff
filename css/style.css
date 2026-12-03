@@ -31,7 +31,7 @@ body {
 /*******************************************/
 header {
   border: solid 2px black;
-  color: #EAE6DC;
+  color: #F3EEE7;
   background-color: #2C466E;
   display: flex;
   flex-direction: row;
@@ -69,7 +69,7 @@ header > nav > ul > li {
 }
 
 h1 {
-  color: #ED7568;
+  color: #F3EEE7;
   width: 20%;
   text-align: center;
   margin: 3px 0;
@@ -102,16 +102,28 @@ main > section.hero > .gauge {
   border: solid 2px black;
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
   height: 15em;
   width: 32em;
 }
 
+main > section.hero > div.buttonWrapper {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border: solid 2px black;
+  height: 10em;
+  width: 100%;
+}
+
+main > section.hero > div.buttonWrapper > button {
+  font-size: xxx-large;
+}
+
 main > section.hero > .gauge > span {
   font-size: 12em;
 }
-
 
 
 main > section.hero + section {
@@ -123,9 +135,17 @@ main > section.hero + section {
 }
 
 main > section.hero + section > section.recentActivity {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border: solid 2px black;
   height: 60%;
   width: 100%;
+}
+
+main > section.hero + section > section.recentActivity > span {
+  font-size: xx-large;
+  text-align: center;
 }
 
 main > section.hero + section > section.weeklyGoal {
@@ -150,8 +170,6 @@ section.logSection > section {
   flex: 1;
   margin: 5px;
 }
-
-
 
 footer {
 

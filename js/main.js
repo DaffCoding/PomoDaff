@@ -1,63 +1,84 @@
-let timer = 0;
-let countdown = 0;
-let seconds = 0;
-let minute = 0;
+let timeRemaining;
 
-let secondOnes = countdown - (60 - countdown);
-let secondTens = Math.floor(secondOnes / 10);
-let minuteOnes = Math.floor(secondTens / 6);
-let minuteTens = Math.floor(minuteOnes / 10);
+let seconds;
+let minutes;
 
-let timeRemaining = 0;
+let completedRuns = 0;
+
 let intervalId = null;
 
-document.querySelector('#timer1').addEventListener('click', halfMin) // Timer1 = 30 Second Timer Temp Name
+document.querySelector('.timer1').addEventListener('click', timer1Start)
+document.querySelector('.timer2').addEventListener('click', timer2Start)
+document.querySelector('.timer3').addEventListener('click', timer3Start)
 
-function halfMin() {
-  clearInterval(intervalId);
-
-  countdown = 30; // 1000 * 1 = Minute
+function updateDisplay() {
+  seconds = timeRemaining % 60;
+  minutes = Math.floor(timeRemaining / 60);
   
-  secondOnes = countdown - (60 - countdown);
-  secondTens = Math.floor(secondOnes / 10);
-  minuteOnes = Math.floor(secondTens / 6);
-  minuteTens = Math.floor(minuteOnes / 10);
+  
+  document.querySelector('.second-Digit').textContent = String(seconds).padStart(2, '0');
+  document.querySelector('.minute-Digit').textContent = String(minutes).padStart(2, '0');
+  // document.querySelector('.minute-ones').textContent = (minuteOnes);
+  // document.querySelector('.minute-tens').textContent = (minuteTens);
+  document.querySelector('.sessionsCompleted').textContent = (completedRuns);
+}
 
-  // document.querySelector('.second').textContent = seconds;
+function timer1Start() {
+  clearInterval(intervalId);
+  
+
+  timeRemaining = 120; // 1000 * 1 = Minute
+
   
   intervalId = setInterval(() => {
-    countdown--;
-    document.querySelector('.second-ones').textContent = (secondOnes);
-    document.querySelector('.second-tens').textContent = (secondTens);
-    document.querySelector('.minute-ones').textContent = (minuteOnes);
-    document.querySelector('.minute-tens').textContent = (minuteTens);
+    timeRemaining--;
+    updateDisplay();
     
-    if (countdown <= 0) {
+    if (timeRemaining <= 0) {
+      completedRuns++;
+      updateDisplay();
       clearInterval(intervalId);
       intervalId = null;
     }
   }, 1000);
 }
 
+function timer2Start() {
+  clearInterval(intervalId);
+  
 
-// intervalId = setInterval(() => {
-//     secondsRemaining--;
-//     document.querySelector('.seconds').textContent = secondsRemaining;
+  timeRemaining = 300; // 1000 * 1 = Minute
 
-//     if (secondsRemaining <= 0) {
-//       clearInterval(intervalId);
-//       intervalId = null;
-//     }
-//   }, 1000);
-// }
+  
+  intervalId = setInterval(() => {
+    timeRemaining--;
+    updateDisplay();
+    
+    if (timeRemaining <= 0) {
+      completedRuns++;
+      updateDisplay();
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  }, 1000);
+}
 
+function timer3Start() {
+  clearInterval(intervalId);
+  
 
+  timeRemaining = 600; // 1000 * 1 = Minute
 
-// ( 1000ms = 1 Second ) 
-// ( 60 * 1000ms = 60,000 = 1 Minute ) 
-// ( 60 / 60 = 1 )
-
-// 
-
-// Math.floor()
-
+  
+  intervalId = setInterval(() => {
+    timeRemaining--;
+    updateDisplay();
+    
+    if (timeRemaining <= 0) {
+      completedRuns++;
+      updateDisplay();
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  }, 1000);
+}
