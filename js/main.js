@@ -1,19 +1,37 @@
+// Time Variables
 let seconds;
 let minutes;
-
 let timeRemaining;
+
+
+// Timer Variables
+let timer1 = false;
+let timer2 = false;
+let timer3 = false;
+
+
+// Pause Variables
+let pause = false;
 let timeAfterPause;
 
+
+// Completed Runs Variables
 let completedRuns1 = 0;
 let completedRuns2 = 0;
 let completedRuns3 = 0;
 
+
+// Interval Variable
 let intervalId = null;
 
-document.querySelector('.timer1').addEventListener('click', startTimer1)
-document.querySelector('.timer2').addEventListener('click', startTimer2)
-document.querySelector('.timer3').addEventListener('click', startTimer3)
 
+// Timers | Timer 1 = 10 Sec / Timer 2 = 2 Min / Timer 3 = 20 Min
+document.querySelector('.timer1').addEventListener('click', Timer1) // 10 Sec
+document.querySelector('.timer2').addEventListener('click', Timer2) // 2 Min
+document.querySelector('.timer3').addEventListener('click', Timer3) // 20 Min
+
+
+// Updates the display of the timer and completed sessions
 function updateDisplay() {
   seconds = timeRemaining % 60;
   minutes = Math.floor(timeRemaining / 60);
@@ -26,12 +44,21 @@ function updateDisplay() {
 }
 
 
+// Pauses the timer
+function pauseTimer() {
+  clearInterval(intervalId);
+  updateDisplay();
+  intervalId = null;
+}
 
 
+// Continues the timer after pause
 function continueTimer() {
   clearInterval(intervalId);
 
-  timeRemaining = 10; // 1000 * 1 = Minute
+
+
+  timeRemaining = timeAfterPause; // 1000 * 1 = Minute
   updateDisplay();
   
   intervalId = setInterval(() => {
@@ -48,7 +75,7 @@ function continueTimer() {
   }, 1000);
 }
 
-function startTimer1() {
+function Timer1() {
   clearInterval(intervalId);
 
   timeRemaining = 10; // 1000 * 1 = second
@@ -68,7 +95,7 @@ function startTimer1() {
   }, 1000);
 }
 
-function startTimer2() {
+function Timer2() {
   clearInterval(intervalId);
   
 
@@ -89,7 +116,7 @@ function startTimer2() {
   }, 1000);
 }
 
-function startTimer3() {
+function Timer3() {
   clearInterval(intervalId);
   
 
@@ -110,6 +137,7 @@ function startTimer3() {
     }
   }, 1000);
 }
+
 
 // function continueTimer() {
 //   clearInterval(intervalId);
