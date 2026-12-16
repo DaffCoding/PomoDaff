@@ -55,23 +55,23 @@ function pauseTimer() {
 // Continues the timer after pause
 function continueTimer() {
   clearInterval(intervalId);
-
-
-
-  timeRemaining = timeAfterPause; // 1000 * 1 = Minute
-  updateDisplay();
   
   intervalId = setInterval(() => {
     timeRemaining--;
     updateDisplay();
     
-    if (timeRemaining <= 0) {
+    if (pause === true) {
+      updateDisplay();
+      pause = false;
+      window.alert("Ding! Paused has began");
+      clearInterval(intervalId);
+      intervalId = null;
+    } else if (timeRemaining <= 0) {
       completedRuns1++;
       updateDisplay();
       window.alert("Ding! Think less Loko");
       clearInterval(intervalId);
       intervalId = null;
-    }
   }, 1000);
 }
 
@@ -80,62 +80,20 @@ function Timer1() {
 
   timeRemaining = 10; // 1000 * 1 = second
   updateDisplay();
-  
-  intervalId = setInterval(() => {
-    timeRemaining--;
-    updateDisplay();
-    
-    if (timeRemaining <= 0) {
-      completedRuns1++;
-      updateDisplay();
-      window.alert("Ding! Think less Loko");
-      clearInterval(intervalId);
-      intervalId = null;
-    }
-  }, 1000);
 }
 
 function Timer2() {
   clearInterval(intervalId);
-  
 
   timeRemaining = 120; // 1000 * 1 = second
   updateDisplay();
-  
-  intervalId = setInterval(() => {
-    timeRemaining--;
-    updateDisplay();
-    
-    if (timeRemaining <= 0) {
-      completedRuns2++;
-      updateDisplay();
-      window.alert("Ding! This your limit, no mas!");
-      clearInterval(intervalId);
-      intervalId = null;
-    }
-  }, 1000);
 }
 
 function Timer3() {
   clearInterval(intervalId);
-  
 
   timeRemaining = 600; // 1000 * 1 = second
   updateDisplay();
-  
-  intervalId = setInterval(() => {
-    timeRemaining--;
-    updateDisplay();
-    
-    if (timeRemaining <= 0) {
-      completedRuns3++;
-      updateSessions();
-      updateDisplay();
-      window.alert("Ding! Break time loko!");
-      clearInterval(intervalId);
-      intervalId = null;
-    }
-  }, 1000);
 }
 
 
