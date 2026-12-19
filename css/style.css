@@ -79,7 +79,9 @@ main > section.hero > .gauge {
   height: 15em;
   width: 32em;
 }
-
+main > section.hero > .gauge > button {
+  font-size: xx-large;
+}
 main > section.hero > .gauge > span {
   font-size: 10rem;
 }
