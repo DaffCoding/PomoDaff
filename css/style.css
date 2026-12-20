@@ -49,140 +49,83 @@ h1 {
 }
 
 main {
-  background-color: #EAE6DC;
-  color: #2C466E;
-  display: flex;
-  flex-direction: row;
   border: solid 2px black;
+  display: flex;
+  flex-direction: column;
   height: 42rem;
   width: 100%;
 }
 
-main > section.hero {
-  border: solid 2px black;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  height: 100%;
-  width: 65%;
-}
-
-
-
-main > section.hero > .gauge {
+main > .timer {
   border: solid 2px black;
   display: flex;
   flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  height: 15em;
-  width: 32em;
-}
-main > section.hero > .gauge > button {
-  font-size: xx-large;
-}
-main > section.hero > .gauge > span {
-  font-size: 10rem;
-}
-
-main > section.hero > div.buttonWrapper {
-  display: flex;
   justify-content: space-around;
   align-items: center;
-  border: solid 2px black;
-  height: 10em;
-  width: 100%;
-}
-
-main > section.hero > div.buttonWrapper > button {
-  font-size: xxx-large;
-}
-
-main > section.hero + section {
-  border: solid 2px black;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 35%;
-}
-
-main > section.hero + section > .recentActivity {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: solid 2px black;
-  height: 60%;
-  width: 100%;
-}
-
-main > section.hero + section > .recentActivity > span {
-  font-size: xx-large;
-  text-align: center;
-}
-
-main > section.hero + section > .weeklyGoal {
-  border: solid 2px black;
   height: 40%;
   width: 100%;
 }
 
-section.logSection {
+main > .timer > .timerDisplay {
   border: solid 2px black;
-  display: flex;
-  height: 20rem;
-  width: 100%;
-}
-
-section.logSection > section {
-  border: solid 2px black;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-  margin: 5px;
-}
-
-section.logSection > .sessions > .top {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 35%;
-  width: 100%;
-}
-
-section.logSection > .sessions > .bottom {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
   align-items: center;
   height: 65%;
+  width: 30%;
+  padding: 0.5rem 1rem;
+}
+
+main > .timer > button {
+  font-size: xxx-large;
+}
+
+main > .timer > .timerDisplay > h2 {
+  color: #2C466E;
+  font-size: 8em;
+  text-align: center;
+}
+
+main > .timer > .timerDisplay > span {
+  font-size: 8em;
+}
+
+main > .bottom {
+  border: solid 2px black;
+  display: flex;
+  flex-direction: row;
+  height: 60%;
   width: 100%;
 }
 
-section.logSection > .sessions > .bottom > section {
+main > .bottom > section {
   border: solid 2px black;
+  height: 100%;
+}
+
+main > .bottom > .timerSettings {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   align-items: center;
-  height: 4em;
-  width: 6em;
+  width: 20%;
 }
 
-section.logSection > .sessions > .bottom > section > span {
-  font-size: large;
+main > .bottom > .timerSettings > button {
+  font-size: x-large;
+  height: 3em;
+  width: 5em;
 }
 
-section.logSection > .sessions > .bottom > section > .sessionsCompleted {
-  font-size: xx-large;
-} 
-
-footer {
-
+main > .bottom > .logSection {
+  width: 60%;
 }
+
+main > .bottom > .stopwatchSettings {
+  width: 20%;
+}
+
 
 /******************************************
 /* ADDITIONAL STYLES
