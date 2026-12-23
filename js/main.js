@@ -5,9 +5,9 @@ let timeRemaining;
 
 
 // Timer Variables
-let timer1 = false;
-let timer2 = false;
-let timer3 = false;
+let timerSwitch1 = false;
+let timerSwitch2 = false;
+let timerSwitch3 = false;
 
 
 // Pause Variables
@@ -18,15 +18,16 @@ let pause = false;
 let completedRuns1 = 0;
 let completedRuns2 = 0;
 let completedRuns3 = 0;
+const completedRunsTotal = (completedRuns1 + completedRuns2 + completedRuns3);
 
 function updateCompletedRuns() {
-  if (timer1 === true) {
+  if (timerSwitch1 === true) {
     completedRuns1++;
   }
-  if (timer2 === true) {
+  if (timerSwitch2 === true) {
     completedRuns2++;
   }
-  if (timer3 === true) {
+  if (timerSwitch3 === true) {
     completedRuns3++;
   }
 }
@@ -48,8 +49,8 @@ function updateDisplay() {
   seconds = timeRemaining % 60;
   minutes = Math.floor(timeRemaining / 60);
   
-  document.querySelector('.second-Digit').textContent = String(seconds).padStart(2, '0');
-  document.querySelector('.minute-Digit').textContent = String(minutes).padStart(2, '0');
+  document.querySelector('.second-digit').textContent = String(seconds).padStart(2, '0');
+  document.querySelector('.minute-digit').textContent = String(minutes).padStart(2, '0');
   document.querySelector('.sessions1Completed').textContent = (completedRuns1);
   document.querySelector('.sessions2Completed').textContent = (completedRuns2);
   document.querySelector('.sessions3Completed').textContent = (completedRuns3);
@@ -96,18 +97,16 @@ function updateCompletedRuns() {
 // Timer 1: 10 Seconds
 function Timer1() {
   clearInterval(intervalId);
+  activeTimerReset();
   timer1 = true;
-  timer2 = false;
-  timer3 = false;
   timeRemaining = 10; // 1000 * 1 = second
   updateDisplay();
 }
 // Timer 2: 2 Minutes
 function Timer2() {
   clearInterval(intervalId);
+  activeTimerReset();
   timer2 = true;
-  timer1 = false;
-  timer3 = false;
   timeRemaining = 120; // 1000 * 1 = second
   updateDisplay();
 }
@@ -120,7 +119,12 @@ function Timer3() {
   timeRemaining = 1200; // 1000 * 1 = second
   updateDisplay();
 }
-
+// When a new timer is selected, it'll remove all active timers.
+function activeTimerReset() {
+  timer1 = false;
+  timer2 = false;
+  timer3 = false;
+}
 
 // function continueTimer() {
 //   clearInterval(intervalId);
